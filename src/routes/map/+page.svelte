@@ -1,12 +1,19 @@
-<svelte:head><title>Map · Craved</title></svelte:head>
-
-<h2>Map</h2>
-<p style="color: var(--text-dim); margin-bottom: 24px;">Connection zone — approximate presence only.</p>
-
-<div class="card" style="height: 400px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1a1029, #0f0818);">
-  <div style="text-align: center;">
-    <div style="font-size: 3rem; margin-bottom: 12px;">🗺️</div>
-    <p>Live map with mutual-signal pins</p>
-    <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 8px;">Neighborhood-level by default</p>
-  </div>
+<svelte:head><title>Around you · Craved</title></svelte:head>
+<div class="page-wrap">
+  <div class="eyebrow">Presence, not precision</div><h1>Close to <span class="gradient-text">your world.</span></h1>
+  <p class="muted intro">Explore community energy without exposing anyone’s exact location.</p>
+  <section class="map-panel panel">
+    <div class="map-top"><span class="pill"><span class="dot"></span> Approximate presence only</span><span class="map-label">NEIGHBORHOOD VIEW</span></div>
+    <div class="map-art" aria-label="Illustrative neighborhood map">
+      <div class="street s1"></div><div class="street s2"></div><div class="street s3"></div><div class="street s4"></div><div class="park"><span>COMMUNITY GREEN</span></div>
+      <div class="water"></div>
+      <span class="pin p1">✦</span><span class="pin p2">♡</span><span class="pin p3">✧</span><span class="pin p4">✦</span><span class="you">YOU</span>
+      <div class="map-caption"><b>Presence is approximate.</b><small>No live pins. No exact distances. Ever.</small></div>
+    </div>
+  </section>
+  <div class="privacy-note"><span>⌖</span><div><b>Your location belongs to you.</b><p>Craved is designed around neighborhood-level presence. This preview map uses illustrative locations only and does not request device location.</p></div></div>
 </div>
+<style>
+h1{font-size:clamp(2.8rem,6vw,4.4rem);letter-spacing:-.07em;margin:12px 0}.intro{max-width:550px;margin-bottom:28px}.map-panel{padding:16px;overflow:hidden}.map-top{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 15px}.map-label{font-size:.62rem;letter-spacing:.15em;color:var(--soft)}.map-art{height:450px;position:relative;overflow:hidden;border-radius:16px;background-color:#211b2a;background-image:linear-gradient(25deg,transparent 48%,rgba(255,255,255,.035) 49%,rgba(255,255,255,.035) 50%,transparent 51%),linear-gradient(115deg,transparent 48%,rgba(255,255,255,.035) 49%,rgba(255,255,255,.035) 50%,transparent 51%);background-size:90px 90px}.street{position:absolute;background:#3a3040;border:1px solid rgba(255,255,255,.05);border-radius:99px}.s1{width:130%;height:28px;top:34%;left:-10%;transform:rotate(-14deg)}.s2{width:130%;height:25px;top:69%;left:-10%;transform:rotate(18deg)}.s3{height:140%;width:24px;top:-20%;left:34%;transform:rotate(13deg)}.s4{height:140%;width:22px;top:-20%;left:72%;transform:rotate(-17deg)}.park{position:absolute;left:47%;top:12%;width:19%;height:26%;border-radius:35% 45% 40% 28%;background:rgba(104,153,127,.23);border:1px solid rgba(155,224,194,.18);display:grid;place-items:center}.park span{font-size:.48rem;letter-spacing:.12em;color:#a9d3ba}.water{position:absolute;right:-12%;bottom:-18%;width:40%;height:45%;border-radius:50%;background:rgba(95,125,164,.17);filter:blur(1px)}.pin{position:absolute;width:37px;height:37px;display:grid;place-items:center;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:linear-gradient(135deg,#f4a0bd,#c18be3);color:#281725;box-shadow:0 0 24px rgba(239,124,170,.3)}.pin::first-letter{transform:rotate(45deg)}.p1{top:22%;left:22%}.p2{top:54%;left:55%}.p3{top:38%;right:17%}.p4{bottom:14%;left:39%}.you{position:absolute;top:47%;left:43%;border-radius:99px;padding:6px 9px;background:#f8e3ee;color:#301c2b;font-size:.56rem;font-weight:800;letter-spacing:.08em}.map-caption{position:absolute;bottom:15px;left:15px;padding:12px 15px;background:rgba(16,12,21,.83);border:1px solid var(--border);border-radius:12px;backdrop-filter:blur(12px)}.map-caption b,.map-caption small{display:block}.map-caption b{font-size:.76rem}.map-caption small{color:var(--muted);font-size:.65rem;margin-top:4px}.privacy-note{display:flex;gap:13px;align-items:start;margin-top:18px;padding:17px 18px;border:1px solid var(--border);border-radius:16px}.privacy-note>span{color:var(--accent);font-size:1.3rem}.privacy-note b{font-size:.8rem}.privacy-note p{font-size:.73rem;line-height:1.55;color:var(--muted);margin:4px 0 0}
+@media(max-width:600px){.map-art{height:360px}.map-panel{padding:10px}.map-top{align-items:start;flex-direction:column;gap:10px}.park{width:25%}}
+</style>
