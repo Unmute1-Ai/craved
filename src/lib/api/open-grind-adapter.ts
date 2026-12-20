@@ -1,13 +1,24 @@
 /**
- * Compatibility boundary for reusable Open Grind API transports.
+ * Compatibility boundary for Open Grind's reusable REST transport.
  *
- * Craved owns identity, consent, profiles, signals and community data. This adapter
- * deliberately does not make a Grindr account the source of truth for Craved identity.
- * Inject an existing Open Grind transport when an explicitly authorized integration
- * is configured; keep provider credentials on the server.
+ * Open Grind's current transport is implemented through Tauri's native invoke
+ * bridge and MessagePack. Craved is a web app, so it accepts a compatible
+ * transport as an injected dependency instead of importing Tauri-only modules.
+ *
+ * Craved owns identity, consent, profiles, signals and community data. An
+ * external provider identifier is never a Craved account identifier.
  */
+export type OpenGrindRestResponse = {
+  status: number;
+  assertOk(): void;
+  json(): unknown;
+};
+
 export type OpenGrindTransport = {
-  request<T>(path: string, options?: { method?: string; body?: unknown }): Promise<T>;
+  fetchRest(
+    path: string,
+    options?: { method?: string; body?: unknown }
+  ): Promise<OpenGrindRestResponse>;
 };
 
 export type OpenGrindProfile = {
@@ -39,11 +50,17 @@ export function mapOpenGrindProfile(profile: OpenGrindProfile): CravedExternalPr
   };
 }
 
-export function createOpenGrindAdapter(transport: OpenGrindTransport) {
+export function createOpenGrindAdapter(
+  transport: OpenGrindTransport,
+  profilePath: (providerProfileId: string) => string
+) {
   return {
     async getProfile(providerProfileId: string) {
-      const result = await transport.request<OpenGrindProfile>(`/profiles/${encodeURIComponent(providerProfileId)}`);
-      return mapOpenGrindProfile(result);
+      const response = await transport.fetchRest(profilePath(providerProfileId));
+      response.assertOk();
+      const payload = response.json();
+      if (!payload || typeof payload !== 'object') throw new Error('Open Grind returned an invalid profile payload.');
+      return mapOpenGrindProfile(payload as OpenGrindProfile);
     }
   };
 }
