@@ -27,8 +27,8 @@
   <div class="profile-grid">
     {#each visible as person}
       <article class="profile panel">
-        <div class="profile-art {person.tone}"><span class="profile-initial">{person.initials}</span><span class="presence">{#if person.status==='Online now'}<i></i> Online{:else}{person.status}{/if}</span><button class="more" aria-label="More options">···</button><span class="art-orbit"></span></div>
-        <div class="profile-info"><div class="name-line"><h2>{person.name}, {person.age}</h2><span class="verified">✦</span></div><p>{person.note}</p><div class="tags">{#each person.tags as tag}<span>{tag}</span>{/each}</div><button class="wave-btn" class:sent={sent.includes(person.name)} on:click={() => wave(person.name)}>{sent.includes(person.name) ? '✓ Signal sent' : '♡ Send a signal'}</button></div>
+        <div class="profile-art {person.tone}"><span class="profile-initial">{person.initials}</span><span class="presence">{#if person.status==='Online now'}<i></i> Online{:else}{person.status}{/if}</span><span class="more" aria-hidden="true">···</span><span class="art-orbit"></span></div>
+        <div class="profile-info"><div class="name-line"><h2>{person.name}, {person.age}</h2><span class="verified">✦</span></div><p>{person.note}</p><div class="tags">{#each person.tags as tag}<span>{tag}</span>{/each}</div><button class="wave-btn" class:sent={sent.includes(person.name)} on:click={() => wave(person.name)}>{sent.includes(person.name) ? '✓ Previewed' : '♡ Preview signal'}</button></div>
       </article>
     {/each}
   </div>

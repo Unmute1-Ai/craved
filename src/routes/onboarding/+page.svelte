@@ -10,7 +10,7 @@
     <a href="/" class="back">← Back to Craved</a>
     <div class="brand-mark">c</div>
     {#if submitted}
-      <div class="eyebrow">You're on the list</div><h1>Good things<br/><span class="gradient-text">start here.</span></h1><p class="muted">This is a front-end preview. Account creation is not active until Craved Identity is connected.</p>
+      <div class="eyebrow">Preview complete</div><h1>Good things<br/><span class="gradient-text">start here.</span></h1><p class="muted">No account has been created. Connect Craved Identity to enable secure registration and sign-in.</p>
       <button class="btn ghost" on:click={()=>submitted=false}>Edit details</button>
     {:else}
       <div class="eyebrow">Make your next connection count</div><h1>Come as<br/><span class="gradient-text">you are.</span></h1>
