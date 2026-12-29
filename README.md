@@ -4,6 +4,37 @@
 
 Craved is a consent-first space for queer connection and community. It is designed around mutual signals, approximate presence, privacy by default, and real-world belonging.
 
+## Visual walkthrough
+
+![Home page with the "Find your kind of people" hero and the three product principles](docs/walkthrough/01-home.png)
+Home: the landing page, with entry points to join or explore and the mutual, approximate-location and community principles.
+
+![Discover grid of illustrative preview profiles with one signal previewed](docs/walkthrough/02-discover.png)
+Discover: filterable grid of illustrative preview profiles; "Preview signal" was clicked on the first card (no signal is sent).
+
+![Around you neighborhood map showing approximate presence only](docs/walkthrough/03-around-you.png)
+Around you: an illustrative neighborhood view with approximate presence only; no device location is requested.
+
+![Community page listing preview gatherings with one marked as interested](docs/walkthrough/04-community.png)
+Community: preview gathering listings; "I'm interested" was toggled on one (RSVPs are not stored until Craved Community is connected).
+
+![Messages page empty state explaining that only mutual signals open a conversation](docs/walkthrough/05-messages.png)
+Messages: the empty inbox state, since a conversation only opens after a mutual signal.
+
+![BiWing page with a typed prompt and the concept-preview response](docs/walkthrough/06-biwing.png)
+BiWing (at `/biwing`): a prompt typed in and the built-in concept-preview reply; no prompt is sent to an AI service.
+
+![Safety and consent page with mutual signals, location privacy, block and report, and profile control](docs/walkthrough/07-safety.png)
+Safety: the consent, location privacy, block/report and profile-control principles.
+
+![Join Craved form filled with an example.com address and the consent box checked](docs/walkthrough/08-join.png)
+Join: the onboarding preview form filled with a reserved example address; it creates no account because Craved Identity is not connected.
+
+![Discover page on a 390px-wide mobile viewport with the bottom navigation bar](docs/walkthrough/09-mobile-discover.png)
+Mobile: Discover at 390x844, with the stacked layout and bottom navigation.
+
+Captured 2026-12-28 from the local dev server (`npx vite dev --port 5250`) with headless Microsoft Edge via Playwright, desktop at 1280x800 and mobile at 390x844. No identity or community services were configured, so every screen shows the built-in preview content.
+
 ## Product experience
 
 - Responsive SvelteKit web application for desktop and mobile.
